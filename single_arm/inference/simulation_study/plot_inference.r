@@ -138,12 +138,12 @@ for (ef in c(0.4, 0.6, 0.8, 1)) {
     ) +
     scale_color_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c("firebrick1", "dodgerblue1")
     ) +
     scale_shape_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c(16, 3)
     ) +
     guides(
@@ -201,12 +201,12 @@ for (ef in c(0.4, 0.6, 0.8, 1)) {
     ) +
     scale_color_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c("firebrick1", "dodgerblue1")
     ) +
     scale_shape_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c(16, 3)
     ) +
     guides(
@@ -257,17 +257,17 @@ for (ef in c(0.4, 0.6, 0.8, 1)) {
     ) +
     scale_color_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c("firebrick1", "dodgerblue1")
     ) +
     scale_fill_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c("firebrick1", "dodgerblue1")
     ) +
     scale_shape_manual(
       name = "",
-      labels = c("Existing method", "Modified method"),
+      labels = c("Existing method", "Proposed method"),
       values = c(16, 3)
     ) +
     guides(

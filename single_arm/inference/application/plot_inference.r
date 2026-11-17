@@ -49,7 +49,6 @@ showtext_opts(dpi = 800)
 font <- "CMU math"
 
 
-
 path <- glue("./single_arm/inference/application/figs")
 # output dir
 if (file.exists(path)) {
@@ -137,12 +136,12 @@ plot_power <- ggplot(data = df, aes(x = theta_sp, y = prob_of_success, group = s
   ) +
   scale_color_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c("firebrick1", "dodgerblue1")
   ) +
   scale_shape_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c(16, 3)
   ) +
   guides(
@@ -204,12 +203,12 @@ plot_bias <- ggplot(data = df, aes(x = theta_sp, y = bias, group = scenario, col
   ) +
   scale_color_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c("firebrick1", "dodgerblue1")
   ) +
   scale_shape_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c(16, 3)
   ) +
   guides(
@@ -259,17 +258,17 @@ plot_pre_post_theta <- ggplot(data = df, aes(x = theta_sp, y = mean_post_theta, 
   ) +
   scale_color_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c("firebrick1", "dodgerblue1")
   ) +
   scale_fill_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c("firebrick1", "dodgerblue1")
   ) +
   scale_shape_manual(
     name = "",
-    labels = c("Existing method", "Modified method"),
+    labels = c("Existing method", "Proposed method"),
     values = c(16, 3)
   ) +
   guides(

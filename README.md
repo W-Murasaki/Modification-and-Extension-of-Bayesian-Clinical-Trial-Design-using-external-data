@@ -1,34 +1,59 @@
-# Repository for "Modification and Extension of Bayesian Clinical Trial Design using external data"
+# Alternative prior specifications and extension to hybrid-controlled trials in Bayesian designs using external data
 
-This repository contains R scripts for the paper: **"Modification and extension of the Bayesian clinical trial design using external data for single-arm and hybrid-controlled trials"**.
+This repository contains the R code for the paper:
 
-## Code Directory & Description
+> Murasaki W, Ohigashi T, Ishii R, Maruo K, Gosho M.
+> **"Alternative prior specifications and extension to hybrid-controlled trials in Bayesian designs using external data."**
+> (submitted; preprint available on arXiv [doi:10.48550/arXiv.2607.12521])
 
-### 1. Single-Arm Sample Size Determination (SSD)
-Scripts to compute Sample Size Determination (SSD) under robust MAP priors.
-* **Simulation Study**:
-  - [existing_method.R](single_arm/SSD/simulation_study/existing_method.R): Runs SSD simulation using the existing sampling and analytic priors method (Psioda & Ibrahim, 2019).
-  - [modified_method.R](single_arm/SSD/simulation_study/modified_method.R): Runs SSD simulation using the proposed modified sampling and analytic priors method.
-* **Application (Real Data)**:
-  - [existing_method.r](single_arm/SSD/application/existing_method.r): Computes SSD for the application data using the existing sampling and analytic priors method.
-  - [modified_method.r](single_arm/SSD/application/modified_method.r): Computes SSD for the application data using the proposed modified sampling and analytic priors method.
+The code implements the simulation-based Bayesian sample size determination (SSD) framework of Psioda and Ibrahim (2019), the proposed alternative specifications of the null sampling prior and the robust mixture analysis prior, and the extension to hybrid-controlled trials.
 
-### 2. Single-Arm Inference & Estimation
-Scripts evaluating estimation performance (bias, posterior mean, HPD intervals, and power) when varying $\theta$ under specific design parameters $(N_C, w)$.
-* **Simulation Study**:
-  - [inference.R](single_arm/inference/simulation_study/inference.R): Simulates and calculates bias, coverage probability, and power.
-  - [plot_inference.r](single_arm/inference/simulation_study/plot_inference.r): Plots bias and power curves.
-* **Application (Real Data)**:
-  - [inference.R](single_arm/inference/application/inference.R): Computes estimation and inference metrics for the application data.
-  - [plot_inference.r](single_arm/inference/application/plot_inference.r): Plots bias and power curves.
+In the file names below, `existing_method` refers to the specification of Psioda and Ibrahim (2019), and `modified_method` refers to the **proposed** specification in the paper.
 
-### 3. Two-Arm Design Extension
-* [calc_sample_size.r](two_arms/calc_sample_size.r): Calculates the required sample size for a two-arm trial (treatment vs. control ratio of 2) borrowing historical control data.
+## Code directory and description
 
-## Requirements & Environment
-Developed under R version 4.5.2.
+### 1. Single-arm trials: sample size determination
+
+Determine the required sample size $N_\mathrm{C}$ and the weight $w$ of the robust mixture prior that satisfy the Bayesian type I error rate ($\alpha \le 0.025$) and power ($1-\beta \ge 0.80$) constraints.
+
+- **Simulation study** (Section 5.1, Table 1)
+  - [existing_method.R](single_arm/SSD/simulation_study/existing_method.R): SSD using the sampling and analysis priors of Psioda and Ibrahim (2019).
+  - [modified_method.R](single_arm/SSD/simulation_study/modified_method.R): SSD using the proposed sampling and analysis priors.
+- **Case study: pediatric cutaneous lupus erythematosus** (Section 6)
+  - [existing_method.r](single_arm/SSD/application/existing_method.r): SSD for the case study using the existing specification.
+  - [modified_method.r](single_arm/SSD/application/modified_method.r): SSD for the case study using the proposed specification.
+
+### 2. Single-arm trials: operating characteristics and estimation performance
+
+Evaluate the rejection rate of the null hypothesis, posterior mean, bias, and 95% HPD credible interval over a range of true $\theta$ for the designs $(N_\mathrm{C}, w)$ determined above.
+
+- **Simulation study** (Section 5.1, Figures 2–3, Supplemental Material)
+  - [inference.R](single_arm/inference/simulation_study/inference.R): Computes rejection rates, posterior means, biases, and HPD intervals.
+  - [plot_inference.r](single_arm/inference/simulation_study/plot_inference.r): Plots rejection rates, posterior means with 95% CIs, and biases.
+- **Case study** (Section 6, Supplemental Material)
+  - [inference.R](single_arm/inference/application/inference.R): Same evaluation for the case study.
+  - [plot_inference.r](single_arm/inference/application/plot_inference.r): Plots the results for the case study.
+
+### 3. Hybrid-controlled trials
+
+- [calc_sample_size.r](two_arms/calc_sample_size.r) (Section 5.2, Table 2): Calculates the required sample sizes for a two-arm trial (allocation ratio control : treatment = 1 : 2) borrowing external control data. The weight $w$ is specified using the effective sample size (ELIR method, `RBesT`).
+
+### 4. Figures and appendix
+
+- [plot/plot_sampling_prior.r](plot/plot_sampling_prior.r) (Figure 1): Sampling priors of the existing and proposed specifications.
+- [plot/plot_w.r](plot/plot_w.r) (Figure 4): Updated weight $w'$ against the prior weight $w$.
+- [supplement_comparison_with_non_info/](supplement_comparison_with_non_info/) (Appendix C): Comparison of $w'$ and $\alpha$ between a non-informative and a unit-information second component.
+
+## Requirements and environment
+
+All analyses were performed using R version 4.5.2.
+The main packages used are `RBesT`, `EnvStats`, `foreach`, `doParallel`, `doRNG`, `matrixStats`, `tidyverse`, `glue`, and, for plotting, `ggplot2`, `gridExtra`, `patchwork`, `ggtext`, and `showtext`.
+Monte Carlo simulations use parallel computation with reproducible random number streams (`doRNG`, L'Ecuyer-CMRG).
+
+Note: The plotting scripts use the CMU Serif font via `showtext`; change the font path in the scripts according to your environment.
 
 session info
+
 ```
 R version 4.5.2 (2025-10-31 ucrt)
 Platform: x86_64-w64-mingw32/x64
